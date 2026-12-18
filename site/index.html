@@ -121,6 +121,9 @@ ul.ticks b{color:var(--navy);font-weight:600}
 .sms-phones{display:flex;gap:16px;justify-content:center}.sms-phones figure{margin:0;flex:1;max-width:200px}.sms-phones div{border-radius:24px;padding:5px;background:#111;box-shadow:0 18px 34px -14px rgba(15,32,68,.5)}.sms-phones img{border-radius:19px;width:100%;height:auto;aspect-ratio:390/800;object-fit:cover;object-position:top}.sms-phones figcaption{margin-top:10px;font-size:13px;color:#4b5563;text-align:center}
 .flowbox{margin-top:30px;padding:22px;overflow-x:auto}.flowbox svg{min-width:860px;width:100%;height:auto;display:block}.flowbox h3{margin:0 0 14px;font-size:17px}
 .note{margin-top:14px;font-size:13px;color:var(--muted)}
+a.sms-frame{display:block;transition:box-shadow .2s}a.sms-frame:hover{box-shadow:0 24px 50px -14px rgba(0,0,0,.6)}.sms-frame .u em{margin-left:auto;font-style:normal;font-weight:600;color:var(--gold)}
+section.dark .sms-tabs button{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}section.dark .sms-tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+section.dark .note,section.dark .sms-phones figcaption{color:#c4cde0}section.dark .sms-phones div{background:#05070d}
 .links2{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 @media (max-width:1000px){.lives{grid-template-columns:repeat(2,1fr)}.sms-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.lives{grid-template-columns:1fr}.sms-view{aspect-ratio:4/4.2}.sms-view img{object-position:36% top}}
@@ -334,6 +337,61 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 
   <div class="links2"><a class="btn red" href="https://tech.tanzaniteauto.com/work/school-management-system" target="_blank" rel="noopener">Read the project</a><a class="btn line" href="https://jehovahjirehlc.cc/" target="_blank" rel="noopener">See the school website</a></div>
+</div></section>
+
+<section id="safari" class="dark"><div class="wrap">
+  <span class="pill">Case study · client website</span>
+  <h2>Kuona Africa Safaris</h2>
+  <p class="sub">A safari and Kilimanjaro operator in Arusha had a WordPress theme with its demo pages still online, social icons pointing to the theme seller and no prices anywhere. I rebuilt the website from nothing: trips a traveller can read and price alone, and delivery on the same pipeline as my other systems.</p>
+  <div class="sms-grid">
+    <div id="kuona-stage" data-stage>
+      <div class="sms-tabs" role="tablist" aria-label="Screens of the Kuona Africa Safaris website">
+        <button role="tab" aria-selected="true">Home</button><button role="tab" aria-selected="false" tabindex="-1">Trip page</button><button role="tab" aria-selected="false" tabindex="-1">Route map</button><button role="tab" aria-selected="false" tabindex="-1">Season prices</button><button role="tab" aria-selected="false" tabindex="-1">Day by day</button><button role="tab" aria-selected="false" tabindex="-1">Video mosaic</button>
+      </div>
+      <a class="sms-frame" href="https://kuona.tanzaniteauto.com/" target="_blank" rel="noopener" title="Open the live website"><div class="u">kuona.tanzaniteauto.com<em>Open live site</em></div><div class="sms-view">
+        <img class="on" src="assets/img/kuona-home-v1.webp" alt="Kuona home page: safari film behind the headline and a trip planner for travellers and month" loading="lazy">
+        <img src="assets/img/kuona-trip-v1.webp" alt="Trip page of the 8 Days Great Migration Safari with tabs for prices, itinerary, lodges and practical information" loading="lazy">
+        <img src="assets/img/kuona-map-v1.webp" alt="Route map of the trip from Arusha through Tarangire and Serengeti, with photos of real guests" loading="lazy">
+        <img src="assets/img/kuona-prices-v1.webp" alt="Price tables per person by season, lodge level and group size" loading="lazy">
+        <img src="assets/img/kuona-days-v1.webp" alt="Day by day plan with photos and the lodge for each level" loading="lazy">
+        <img src="assets/img/kuona-motion-v1.webp" alt="Tanzania in motion: a mosaic of short safari and Zanzibar video clips" loading="lazy">
+      </div></a>
+      <p class="note">Live screens. Prices are the operator's preview rates until confirmed.</p>
+    </div>
+    <div class="sms-phones">
+      <figure><div><img src="assets/img/kuona-phone-trip-v1.webp" alt="A trip page on a phone" loading="lazy"></div><figcaption>A trip on a phone</figcaption></figure>
+      <figure><div><img src="assets/img/kuona-phone-prices-v1.webp" alt="Season price tables on a phone" loading="lazy"></div><figcaption>Prices by season</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card flowbox">
+    <h3>How one push reaches the live website</h3>
+    <svg viewBox="0 0 1120 260" role="img" aria-labelledby="kflowT"><title id="kflowT">A push to main runs GitHub Actions, which checks types and lint, builds a Docker image and stores it in Amazon ECR with keyless OIDC; SSM runs the deploy script on the shared Lightsail server, where Caddy serves the kuona container and a failed health check rolls back. Mail secrets come from SSM Parameter Store and mail leaves through Amazon SES.</title>
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f2044"/></marker></defs>
+      <g fill="none" stroke="#0f2044" stroke-width="1.6" marker-end="url(#ar3)"><path d="M170 53H210"/><path d="M412 53H452"/><path d="M634 53H674"/><path d="M766 86V158"/><path d="M1004 86C1004 125 900 120 846 158"/><path d="M170 200H210"/><path d="M856 215H896"/></g>
+      <g font-family="Poppins,Arial" fill="#0f2044">
+        <g><rect x="10" y="20" width="160" height="66" rx="10" fill="#fff" stroke="#d6dde8"/><text x="28" y="48" font-weight="700" font-size="15">GitHub</text><text x="28" y="69" font-size="12" fill="#5b6472">git push main</text></g>
+        <g><rect x="212" y="20" width="200" height="66" rx="10" fill="#fff" stroke="#d6dde8"/><text x="230" y="48" font-weight="700" font-size="15">GitHub Actions</text><text x="230" y="69" font-size="12" fill="#5b6472">types · lint · build</text></g>
+        <g><rect x="454" y="20" width="180" height="66" rx="10" fill="#fff" stroke="#d6dde8"/><text x="472" y="48" font-weight="700" font-size="15">Amazon ECR</text><text x="472" y="69" font-size="12" fill="#5b6472">image, keyless OIDC</text></g>
+        <g><rect x="676" y="20" width="180" height="66" rx="10" fill="#fff" stroke="#d6dde8"/><text x="694" y="48" font-weight="700" font-size="15">SSM Run Command</text><text x="694" y="69" font-size="12" fill="#5b6472">deploy script, no SSH</text></g>
+        <g><rect x="898" y="20" width="212" height="66" rx="10" fill="#fff8e1" stroke="#f2b301"/><text x="916" y="48" font-weight="700" font-size="15">Parameter Store</text><text x="916" y="69" font-size="12" fill="#8a6500">mail secrets, encrypted</text></g>
+        <g><rect x="10" y="167" width="160" height="66" rx="10" fill="#fff" stroke="#d6dde8"/><text x="28" y="195" font-weight="700" font-size="15">Travellers</text><text x="28" y="216" font-size="12" fill="#5b6472">HTTPS · 9 languages</text></g>
+        <g><rect x="212" y="160" width="644" height="80" rx="12" fill="#0f2044"/><text x="232" y="190" font-weight="700" font-size="15" fill="#f2b301">Amazon Lightsail · shared server</text><text x="232" y="217" font-size="12.5" fill="#fff">Caddy (TLS, headers, power switch)  →  kuona container, 256 MB  →  health check, or automatic rollback</text></g>
+        <g><rect x="898" y="167" width="212" height="66" rx="10" fill="#e8f5ee" stroke="#9fd5b8"/><text x="916" y="195" font-weight="700" font-size="15">Amazon SES</text><text x="916" y="216" font-size="12" fill="#0e6b52">team e-mail + guest copy</text></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="three">
+    <div class="card"><span class="tag">REBUILT</span><h3>From theme demo to a real product</h3>
+      <ul class="ticks"><li>Demo pages, the theme seller's social links and 87 pages <b>without descriptions</b> replaced</li><li><b>27 itineraries</b> with prices, day-by-day plans, lodges and practical information</li><li>Price tables per person by <b>season, lodge level and group size</b></li><li>Route maps, Kilimanjaro routes, migration guide, search and a wishlist</li></ul></div>
+    <div class="card"><span class="tag">FOR TRAVELLERS</span><h3>Built for people far from Arusha</h3>
+      <ul class="ticks"><li>English plus <b>8 languages</b> through a translation menu</li><li>Trip requests, newsletter and chat reach the team through <b>Amazon SES</b>, with a mail-app fallback</li><li>Cookie consent first; live chat loads only after a yes</li><li>Accessibility menu; every page checked at <b>390 px phone width</b></li></ul></div>
+    <div class="card"><span class="tag">SHIPPED</span><h3>Same pipeline as production</h3>
+      <ul class="ticks"><li>Type check and lint must pass before any deploy</li><li><b>Keyless OIDC</b>, ECR, SSM, health check, automatic rollback</li><li><b>73 old WordPress addresses</b> redirected permanently, so no link breaks</li><li>Structured data and sitemap; kept out of search until the owner moves the domain</li></ul></div>
+  </div>
+
+  <div class="links2"><a class="btn red" href="https://kuona.tanzaniteauto.com/" target="_blank" rel="noopener">Open the website</a><a class="btn ghost" href="https://kuona.tanzaniteauto.com/itineraries/8-days-great-migration" target="_blank" rel="noopener">See a trip page</a></div>
 </div></section>
 
 <section id="incidents"><div class="wrap">
